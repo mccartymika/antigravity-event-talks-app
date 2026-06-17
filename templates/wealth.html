@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The $1 Trillion Wealth Quantifier</title>
+    <meta name="description" content="An interactive simulator to visualize and comprehend the scale of $1,000,000,000,000 and allocate it to global social and infrastructure investments.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <!-- Icon -->
+    <link rel="icon" type="image/png" href="https://www.gstatic.com/images/branding/product/2x/bigquery_64dp.png">
+</head>
+<body class="dark-theme">
+    <div class="glass-bg"></div>
+    
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="url(#gradGold)" stroke-width="2"/>
+                        <path d="M12 6V18M9.5 9H13.5C14.5 9 15 9.5 15 10.5C15 11.5 14.5 12 13.5 12H10.5C9.5 12 9 12.5 9 13.5C9 14.5 9.5 15 10.5 15H14.5" stroke="url(#gradGold)" stroke-width="2" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="gradGold" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#fbbf24" />
+                                <stop offset="100%" stop-color="#10b981" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">Wealth Quantifier</span>
+                    <span class="sub-brand">Visualizing $1,000,000,000,000</span>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <a href="/" class="btn btn-secondary">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"></path>
+                        <path d="M12 11h9v9h-9z"></path>
+                    </svg>
+                    <span>BigQuery Notes</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Introduction & Comprehension Section -->
+        <section class="wealth-intro" aria-label="Introduction to 1 Trillion Dollars">
+            <h1 class="main-heading">Comprehending $1 Trillion</h1>
+            <p class="subtitle">A trillion dollars is an abstract number that is hard for the human brain to grasp. Let's look at the sheer scale of <strong>$1,000,000,000,000</strong> before we allocate it to rebuild society.</p>
+            
+            <div class="scale-grid">
+                <div class="scale-card">
+                    <div class="scale-icon">⏳</div>
+                    <h3>Time Scale</h3>
+                    <p>If you spent <strong>$1 every single second</strong>, it would take you <strong>31,709 years</strong> to spend $1 Trillion.</p>
+                </div>
+                <div class="scale-card">
+                    <div class="scale-icon">🗼</div>
+                    <h3>Stack Height</h3>
+                    <p>A stack of $100 bills worth $1 Trillion would reach <strong>678 miles high</strong>—well into space, past satellites.</p>
+                </div>
+                <div class="scale-card">
+                    <div class="scale-icon">🚛</div>
+                    <h3>Physical Weight</h3>
+                    <p>In standard $100 bills, $1 Trillion weighs <strong>10,000 tons</strong>—equivalent to the weight of 50 blue whales.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Simulator Section -->
+        <section class="simulator-section" aria-label="Wealth Simulator">
+            <div class="simulator-layout">
+                <!-- Left panel: Controls -->
+                <div class="controls-panel">
+                    <div class="panel-header">
+                        <h2>Budget Allocator</h2>
+                        <div class="budget-status">
+                            <span class="status-label">Remaining:</span>
+                            <span id="remaining-budget" class="status-value">$1,000,000,000,000</span>
+                        </div>
+                    </div>
+
+                    <!-- Stacked Allocation Progress Bar -->
+                    <div class="budget-bar-wrapper">
+                        <div class="budget-bar" id="budget-progress-bar">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Presets Selector -->
+                    <div class="presets-container">
+                        <span class="presets-label">Quick Budgets:</span>
+                        <div class="presets-buttons">
+                            <button class="btn btn-secondary btn-sm" id="preset-balanced">Balanced</button>
+                            <button class="btn btn-secondary btn-sm" id="preset-green">Green Future</button>
+                            <button class="btn btn-secondary btn-sm" id="preset-social">Social Well-being</button>
+                            <button class="btn btn-secondary btn-sm" id="preset-infrastructure">Infrastructure</button>
+                        </div>
+                    </div>
+
+                    <!-- Sliders for allocations -->
+                    <div class="sliders-list" id="sliders-container">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div class="panel-footer-actions">
+                        <button class="btn btn-secondary" id="reset-budget-btn">Reset Allocations</button>
+                        <button class="btn btn-primary" id="distribute-remaining-btn">Distribute Remaining</button>
+                    </div>
+                </div>
+
+                <!-- Right panel: Impact Report -->
+                <div class="report-panel">
+                    <div class="panel-header">
+                        <h2>Real-world Impact Report</h2>
+                    </div>
+                    <div class="impact-cards-grid" id="impact-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparisons Section -->
+        <section class="comparisons-section" aria-label="Wealth Comparisons">
+            <h2 class="section-title">How does $1 Trillion Compare?</h2>
+            <p class="section-subtitle">Visualizing $1 Trillion against famous net worths, public budgets, and global statistics.</p>
+            
+            <div class="comparison-chart-container">
+                <div class="comparison-bar-group">
+                    <div class="comparison-label-row">
+                        <span class="comparison-name">NASA Annual Budget (2026)</span>
+                        <span class="comparison-val">$25 Billion</span>
+                    </div>
+                    <div class="comparison-track">
+                        <div class="comparison-fill fill-nasa" style="width: 2.5%"></div>
+                    </div>
+                </div>
+
+                <div class="comparison-bar-group">
+                    <div class="comparison-label-row">
+                        <span class="comparison-name">Cost to end homelessness in the US</span>
+                        <span class="comparison-val">$20 Billion</span>
+                    </div>
+                    <div class="comparison-track">
+                        <div class="comparison-fill fill-homeless" style="width: 2.0%"></div>
+                    </div>
+                </div>
+
+                <div class="comparison-bar-group">
+                    <div class="comparison-label-row">
+                        <span class="comparison-name">Elon Musk Net Worth (Approx)</span>
+                        <span class="comparison-val">$250 Billion</span>
+                    </div>
+                    <div class="comparison-track">
+                        <div class="comparison-fill fill-musk" style="width: 25%"></div>
+                    </div>
+                </div>
+
+                <div class="comparison-bar-group">
+                    <div class="comparison-label-row">
+                        <span class="comparison-name">US Annual Military Budget (Approx)</span>
+                        <span class="comparison-val">$850 Billion</span>
+                    </div>
+                    <div class="comparison-track">
+                        <div class="comparison-fill fill-military" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="comparison-bar-group group-target">
+                    <div class="comparison-label-row">
+                        <span class="comparison-name"><strong>Our Target Wealth</strong></span>
+                        <span class="comparison-val"><strong>$1 Trillion ($1,000 Billion)</strong></span>
+                    </div>
+                    <div class="comparison-track target-track">
+                        <div class="comparison-fill fill-target" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Trillion Dollar Wealth Quantifier &copy; 2026. Built with Python Flask, Vanilla CSS &amp; JS. Data compiled from real-world economic estimates.</p>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="/static/js/wealth.js"></script>
+</body>
+</html>

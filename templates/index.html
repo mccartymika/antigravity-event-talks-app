@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Explorer</title>
+    <meta name="description" content="A premium real-time portal to browse, search, and share Google Cloud BigQuery release notes and updates.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://www.gstatic.com/images/branding/product/2x/bigquery_64dp.png">
+</head>
+<body class="dark-theme">
+    <div class="glass-bg"></div>
+    
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="url(#grad1)"/>
+                        <path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="url(#grad2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="grad1" x1="2" y1="2" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#3b82f6" />
+                                <stop offset="100%" stop-color="#8b5cf6" />
+                            </linearGradient>
+                            <linearGradient id="grad2" x1="2" y1="12" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#3b82f6" />
+                                <stop offset="100%" stop-color="#ec4899" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">BigQuery</span>
+                    <span class="sub-brand">Release Notes Radar</span>
+                </div>
+            </div>
+            
+            <div class="header-controls" style="display: flex; gap: 0.75rem;">
+                <a href="/wealth" class="btn btn-secondary">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v12M9.5 9h4.5a2.5 2.5 0 0 1 0 5H9.5"/>
+                    </svg>
+                    <span>Wealth Quantifier</span>
+                </a>
+                <button id="refresh-btn" class="btn btn-primary" title="Refresh Release Notes">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                    </svg>
+                    <span>Refresh Feed</span>
+                    <span class="spinner" id="refresh-spinner"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Dashboard Section -->
+        <section class="dashboard-stats" aria-label="Statistics Dashboard">
+            <div class="stat-card">
+                <div class="stat-value" id="stat-total">0</div>
+                <div class="stat-label">Total Updates</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value value-feature" id="stat-features">0</div>
+                <div class="stat-label">Features Introduced</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value value-issue" id="stat-issues">0</div>
+                <div class="stat-label">Issues &amp; Depot</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value value-source" id="stat-source">Cache</div>
+                <div class="stat-label">Source Status</div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Controls -->
+        <section class="controls-section" aria-label="Search and Filter Controls">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search release notes by keyword (e.g. Gemini, external tables, billing)..." aria-label="Search release notes">
+            </div>
+            
+            <div class="filter-wrapper">
+                <label for="type-filter" class="sr-only">Filter by type</label>
+                <select id="type-filter" aria-label="Filter updates by type">
+                    <option value="ALL">All Types</option>
+                    <!-- Options will be populated dynamically -->
+                </select>
+            </div>
+        </section>
+
+        <!-- Feed Content Area -->
+        <section class="feed-section" id="feed-container">
+            <div class="loading-state">
+                <div class="pulse-ring"></div>
+                <p>Loading the latest release notes...</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Tweeter Modal -->
+    <div id="tweet-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Share Update on X / Twitter</h2>
+                <button id="close-modal-btn" class="btn-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tweet-card-preview">
+                    <div class="tweet-author">
+                        <div class="author-avatar">BQ</div>
+                        <div class="author-info">
+                            <span class="author-name">BigQuery Radar Share</span>
+                            <span class="author-handle">@gcp_bigquery</span>
+                        </div>
+                    </div>
+                    <div class="tweet-textarea-wrapper">
+                        <textarea id="tweet-textarea" rows="5" maxlength="280" placeholder="What's happening?"></textarea>
+                    </div>
+                    <div class="tweet-metadata-preview">
+                        <span class="tweet-preview-link" id="tweet-link-preview">docs.cloud.google.com/bigquery/docs/release-notes</span>
+                    </div>
+                </div>
+                
+                <div class="char-counter-container">
+                    <div class="char-indicator">
+                        <svg class="progress-ring" width="36" height="36">
+                            <circle class="progress-ring__circle-bg" stroke="#1f2937" stroke-width="3" fill="transparent" r="14" cx="18" cy="18"/>
+                            <circle class="progress-ring__circle" stroke="#3b82f6" stroke-width="3" fill="transparent" r="14" cx="18" cy="18"/>
+                        </svg>
+                        <span id="char-count">280</span>
+                    </div>
+                    <span id="char-warning-msg" class="char-warning-msg"></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-copy-btn" class="btn btn-secondary">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>Copy Text</span>
+                </button>
+                <button id="modal-tweet-btn" class="btn btn-twitter">
+                    <svg class="icon icon-twitter" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    <span>Post on X</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <span id="toast-message">Message copied!</span>
+    </div>
+
+    <footer class="app-footer">
+        <p>BigQuery Release Notes Explorer &copy; 2026. Built with Python Flask, Vanilla CSS &amp; JS. Data sourced from official Google Cloud Feeds.</p>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
